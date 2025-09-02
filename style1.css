@@ -1,0 +1,725 @@
+/* ========================================
+   GLOBAL STYLES
+   ======================================== */
+* {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* Links and buttons default focus removal */
+.tshirt-btn.accessories:focus,
+button:focus,
+input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ========================================
+   LOGO
+   ======================================== */
+.logo-img {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+  margin-top: -10px;
+  margin-bottom: -10px;
+}
+
+/* ========================================
+   NAVBAR STYLING
+   ======================================== */
+.navbar {
+  padding: 0.4rem 1rem;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: rgb(251, 243, 213);
+}
+.navbar.scrolled {
+  background-color: #ffffff !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+.shadow-sm-0 {
+  box-shadow: none;
+}
+
+/* Navbar links underline effect */
+.nav-link,
+.featureddropdown,
+.nav-item.dropdown .nav-link {
+  position: relative;
+  font-weight: 500;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+.nav-link::after,
+.featureddropdown::after,
+.nav-item.dropdown .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+  background: #a2af9b;
+}
+.nav-link:hover,
+.featureddropdown:hover {
+  color: #000;
+}
+.nav-link:hover::after,
+.nav-link.active::after,
+.featureddropdown:hover::after,
+.featureddropdown.active::after,
+.nav-item.dropdown .nav-link:hover::after,
+.nav-item.dropdown .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Navbar icons hover */
+.navbar .bi {
+  transition: color 0.2s ease;
+}
+.navbar .bi:hover {
+  color: #ff4d4d;
+}
+
+/* Dropdown behavior */
+.nav-item.dropdown:hover .dropdown-menu {
+  display: block;
+  margin-top: 0;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.dropdown-menu {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+}
+.dropdown-menu .dropdown-item:active,
+.dropdown-menu .dropdown-item:focus {
+  background-color: #a2af9b !important;
+  color: #fff !important;
+}
+
+/* ========================================
+   CAROUSEL (HOME & SUMMER READY)
+   ======================================== */
+.carouselhome,
+.carouselsr .carousel-inner {
+  max-height: 500px;
+  overflow: hidden;
+  border-radius: 0px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+.carouselhome .carousel-item img,
+.carouselsr .carousel-item img.carousel-img-fit {
+  object-fit: cover;
+  height: 500px;
+  filter: brightness(90%);
+  transition: transform 0.5s ease;
+  display: block;
+  margin: 0 auto;
+}
+.carouselhome .carousel-item:hover img {
+  transform: scale(1.05);
+}
+.carouselhome .carousel-caption {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+.carouselhome .carousel-caption h5 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.carouselhome .carousel-caption p {
+  font-size: 1rem;
+  margin: 0;
+}
+/* Carousel indicators & controls */
+.carouselhome .carousel-indicators button {
+  width: 12px;
+  height: 12px;
+  background-color: #a2af9b;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+.carouselhome .carousel-indicators .active {
+  background-color: #6e7c68;
+}
+.carouselhome .carousel-control-prev-icon,
+.carouselhome .carousel-control-next-icon {
+  filter: invert(100%);
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .carouselsr .carousel-item img.carousel-img-fit {
+    height: 350px;
+  }
+}
+@media (max-width: 576px) {
+  .carouselsr .carousel-item img.carousel-img-fit,
+  img.img-fluid {
+    height: 250px;
+    max-height: 60vh;
+  }
+}
+
+/* ========================================
+   PRODUCT CARDS
+   ======================================== */
+.product-img {
+  height: 320px;
+  object-fit: cover;
+}
+.card-body {
+  padding: 1rem;
+}
+
+/* Wishlist button */
+.wishlist-btn {
+  background: #fff;
+  border: 1px solid #ccc;
+  transition: all 0.3s ease-in-out;
+}
+.wishlist-btn:hover {
+  background: #ffefef;
+  border-color: #ff4d4d;
+  color: #ff4d4d;
+  transform: scale(1.05);
+}
+
+/* Cart button */
+.cart-btn {
+  background: #fff;
+  border: 1px solid #000;
+  transition: all 0.3s ease-in-out;
+}
+.cart-btn:hover {
+  background: rgb(156, 175, 170);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* T-shirt / accessory buttons */
+.tshirt-btn {
+  padding: 12px 28px;
+  font-weight: 600;
+  font-size: 16px;
+  border: 2px solid #333;
+  background: #fff;
+  color: #333;
+  border-radius: 0 50px 0 50px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+.tshirt-btn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  transition: all 0.4s ease;
+  transform: translateX(-50%);
+}
+.tshirt-btn:hover::after {
+  width: 70%;
+}
+.accessories {
+  background-color: #f5f5f5;
+  color: #000;
+  border: 1px solid #ccc;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.accessories:hover {
+  background-color: #a2af9b;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* ========================================
+   IMAGE WRAPPERS & GRID
+   ======================================== */
+.image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  cursor: pointer;
+  aspect-ratio: 1/1;
+  max-width: 350px;
+  margin: auto;
+}
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.image-wrapper:hover img {
+  transform: scale(1.1);
+}
+.image-wrapper .overlay-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: opacity 0.4s ease;
+}
+.image-wrapper:hover .overlay-text {
+  opacity: 1;
+}
+
+/* Featured Categories Grid */
+.custom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 750px;
+  margin: 0 auto;
+}
+@media (max-width: 768px) {
+  .custom-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    max-width: 100%;
+  }
+}
+
+/* ========================================
+   SALE SECTION
+   ======================================== */
+.custom-sale-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.custom-sale-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+.custom-sale-card .sale-img-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+.custom-sale-card .sale-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.custom-sale-card:hover .sale-img {
+  transform: scale(1.08);
+}
+.custom-sale-card .sale-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.custom-sale-card .overlay-text {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.custom-sale-card:hover .sale-overlay,
+.custom-sale-card:hover .overlay-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive sale card */
+@media (max-width: 768px) { .custom-sale-card .sale-img { height: 250px; } }
+@media (max-width: 576px) { .custom-sale-card .sale-img { height: 200px; } }
+
+/* ========================================
+   NEW ARRIVAL BUTTON
+   ======================================== */
+.new-arrival {
+  background-color: #000;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  border: none;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.new-arrival::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+.new-arrival:hover {
+  background-color: rgb(214, 169, 157);
+  transform: scale(1.05);
+}
+.new-arrival:hover::before {
+  left: 100%;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.footer-hover {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.footer-hover:hover {
+  color: #a2af9b !important;
+  transform: translateX(4px);
+}
+.footer-hover-btn {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.footer-hover-btn:hover {
+  background-color: #a2af9b !important;
+  color: white !important;
+}
+.footer-logo {
+  max-width: 150px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+.footer-logo:hover {
+  transform: scale(1.05);
+}
+
+/* Social Icons */
+.bi-instagram, .bi-facebook, .bi-twitter {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.bi-instagram:hover { color: #dd2a7b !important; transform: translateX(4px); }
+.bi-facebook:hover { color: #045fce !important; transform: translateX(4px); }
+.bi-twitter:hover { color: #1DA1F2 !important; transform: translateX(4px); }
+
+/* ========================================
+   MODALS, WISHLIST & CART
+   ======================================== */
+#wishlistOffcanvas,
+.cart-offcanvas {
+  transition: transform 0.4s ease-in-out;
+}
+#wishlistOffcanvas { background-color: white; }
+.cart-offcanvas { background-color: #fff8f0; }
+
+#wishlistOffcanvas .wishlist-item,
+.cart-offcanvas .cart-item {
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.4s ease;
+}
+#wishlistOffcanvas.show .wishlist-item,
+.cart-offcanvas.show .cart-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+#wishlistOffcanvas .btn-close,
+.cart-offcanvas .btn-close {
+  transition: transform 0.3s ease;
+}
+#wishlistOffcanvas .btn-close:hover,
+.cart-offcanvas .btn-close:hover {
+  transform: rotate(90deg);
+}
+
+/* Modal */
+.modal-content {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.modal.fade .modal-dialog { transform: translateY(-20px); transition: transform 0.3s ease-out; }
+.modal.show .modal-dialog { transform: translateY(0); }
+
+/* ========================================
+   SOCIAL LOGIN
+   ======================================== */
+.social-login {
+  flex-wrap: wrap;
+}
+.social-icon {
+  font-size: 40px;
+  display: inline-block;
+  padding: 10px;
+  border-radius: 100%;
+  color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.social-icon:hover { transform: scale(1.1); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+.facebook-icon { background-color: #1877F2; }
+.google-icon { background-color: #795956; }
+.social-login p { font-size: 14px; margin: 0; }
+
+/* ========================================
+   CUSTOMER REVIEWS
+   ======================================== */
+.review-card {
+  background: #fff;
+  border-left: 5px solid #000;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeSlideUp 0.8s ease forwards;
+}
+.review-card:nth-child(1) { animation-delay: 0.2s; }
+.review-card:nth-child(2) { animation-delay: 0.4s; }
+.review-card:nth-child(3) { animation-delay: 0.6s; }
+.review-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+@keyframes fadeSlideUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+   NAV ICONS & CATEGORY CARDS
+   ======================================== */
+.navicons { justify-content: center; }
+.navicons .category-card img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 20px;
+  height: 110px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.navicons .category-card img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.navicons .category-card p {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #6c757d;
+  text-transform: uppercase;
+}
+.newarrivals {
+  position: relative;
+}
+
+/* NEW badge styling */
+.new-badge {
+  position: absolute;
+  top: 10px;
+  left: 0; /* sticks to left border */
+  background-color: #710C04; /* rose red */
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 0 0px 6px 0; /* rounded on right side only */
+  z-index: 10;
+}
+.menpage {
+  background-color: rgb(156, 175, 170);  /* muted teal */
+  color: rgb(251, 243, 213);             /* light cream text */
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 0 50px 0 50px;
+  border: 2px solid rgb(214, 218, 200);  /* soft gray-green border */
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+}
+
+.menpage:hover {
+  background-color: rgb(214, 218, 200);  /* soft gray-green */
+  color: rgb(156, 175, 170);             /* muted teal text */
+  border-color: rgb(156, 175, 170);      /* stronger teal border */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px rgba(0,0,0,0.12);
+}
+
+
+  /* Headings */
+  .category-title {
+    font-size: 1.4rem;
+    padding-bottom: 5px;
+    border-bottom: 3px solid rgb(214, 218, 200);
+    display: inline-block;
+    color: #444;
+  }
+
+  /* Base Button Style */
+  .btn-group-custom .btn {
+    margin: 5px;
+    border-radius: 0 30px 0 30px;
+    padding: 8px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    color: #fff;
+  }
+
+  /* Infants Buttons */
+  .infants-btn {
+    background-color: #fcb69f;
+  }
+  .infants-btn:hover {
+    background-color: #ff8c66;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  /* Boys Buttons */
+  .boys-btn {
+    background-color: #8ecae6;
+  }
+  .boys-btn:hover {
+    background-color: #219ebc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  /* Girls Buttons */
+  .girls-btn {
+    background-color: #ffb6d9;
+  }
+  .girls-btn:hover {
+    background-color: #ff6fa5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  /* Floating Icon Style */
+.scroll-to-top {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 55px;
+  height: 55px;
+  background: rgb(214, 218, 200); /* soft middle tone */
+  color: rgb(156, 175, 170); /* arrow color */
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  opacity: 0.85;
+  z-index: 1000;
+}
+
+.scroll-to-top:hover {
+  background: rgb(251, 243, 213); /* lighter tone */
+  color: black;
+  opacity: 1;
+  transform: translateY(-6px) scale(1.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.scroll-to-top:active {
+  transform: scale(0.95);
+}
+
+.contact-form {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .contact-form h3 {
+      color: rgb(156, 175, 170);
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .formbtn
+    {
+        background-color: rgb(156, 175, 170);
+    }
+    .formbtn:hover
+    {
+        background-color: rgb(119, 140, 134);
+        color: white;
+    }
+
+    .faqs {
+ 
+  padding: 30px;
+
+}
+
+.faqs h1 {
+  color: rgb(156, 175, 170);
+  font-weight: 700;
+}
+
+.faqs h5 {
+  color: rgb(156, 175, 170);
+  font-style: italic;
+}
+
+.faqs .accordion-item {
+  border: none;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  
+}
+
+.faqs .accordion-button {
+  background-color: rgb(156, 175, 170);
+  color: white;
+  font-weight: 500;
+}
+
+.faqs .accordion-button:not(.collapsed) {
+  background-color: rgb(214, 218, 200);
+  color: rgb(51, 51, 51);
+}
+
+.faqs .accordion-button:focus {
+  box-shadow: none;
+  border: none;
+}
+
+.faqs .accordion-body {
+  
+  color: rgb(51, 51, 51);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}

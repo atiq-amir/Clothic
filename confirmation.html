@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmation - Clothic</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    * { font-family: 'Times New Roman', Times, serif; }
+
+    /* Buttons */
+    .btn-submit, .btn-apply, .confirmorder {
+      background-color: rgb(156, 175, 170);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(156, 175, 170, 0.4);
+      transition: all 0.3s ease-in-out;
+    }
+    .btn-submit:hover, .btn-apply:hover, .confirmorder:hover {
+      background-color: rgb(120, 145, 140);
+      color: #000;
+      transform: translateY(-2px);
+    }
+    .btn-submit:active, .btn-apply:active, .confirmorder:active {
+      background-color: rgb(251, 243, 213);
+      color: #000;
+      transform: scale(0.97);
+    }
+
+    /* Checkout container */
+    .checkout-container {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border: 1px solid rgb(214, 218, 200);
+    }
+    .form-control, .form-select { border: 1px solid rgb(214, 218, 200); }
+    h4 { color: grey; }
+    .required { color: red; }
+
+    /* Progress Bar */
+    .progress-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 40px auto;
+      max-width: 600px;
+      position: relative;
+    }
+    .progress-container::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: #e0e0e0;
+      transform: translateY(-50%);
+      z-index: -1;
+    }
+    .progress-fill {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      height: 4px;
+      background: #9cafaa;
+      transform: translateY(-50%);
+      width: 100%;
+      transition: width 0.3s ease;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+    .step .circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e0e0e0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      z-index: 1;
+    }
+    .step.active .circle { background: #9cafaa; }
+    .step.completed .circle { background: #9cafaa; }
+    .step p { margin-top: 8px; font-size: 14px; color: #666; }
+    .step.active p, .step.completed p { font-weight: bold; color: #333; }
+  </style>
+</head>
+<body>
+
+  <!-- Brand Logo -->
+  <div class="text-center py-3">
+    <a href="home.html"><img src="logof.png" alt="Clothic Logo" style="height: 150px;"></a>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-container">
+    <div class="progress-fill" id="progress-fill"></div>
+
+    <div class="step completed">
+      <div class="circle">✓</div>
+      <p>Cart</p>
+    </div>
+
+    <div class="step completed">
+      <div class="circle">✓</div>
+      <p>Checkout</p>
+    </div>
+
+    <div class="step active">
+      <div class="circle">O</div>
+      <p>Confirmation</p>
+    </div>
+  </div>
+
+  <!-- Checkout Form -->
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+
+        <!-- Success Message (hidden initially) -->
+        <div id="successMessage" class="alert alert-success d-none" role="alert">
+          Your order has been placed. It will be delivered to your given address in 3–4 working days.
+        </div>
+
+        <form id="checkoutForm" class="checkout-container row g-4 needs-validation" novalidate>
+          
+          <!-- Left Column -->
+          <div class="col-lg-7">
+            <h4>Contact Information</h4>
+            <div class="mb-3">
+              <input type="email" class="form-control" placeholder="Email Address *" required 
+                     pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+              <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col">
+                <input type="text" class="form-control" placeholder="First Name *" required pattern="^[A-Za-z]{2,}$">
+                <div class="invalid-feedback">Enter a valid first name.</div>
+              </div>
+              <div class="col">
+                <input type="text" class="form-control" placeholder="Last Name *" required pattern="^[A-Za-z]{2,}$">
+                <div class="invalid-feedback">Enter a valid last name.</div>
+              </div>
+            </div>
+
+            <h4>Shipping Address</h4>
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="Street Address: Line 1 *" required>
+              <div class="invalid-feedback">Street Address is required.</div>
+            </div>
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="Street Address: Line 2">
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col">
+                <select class="form-select" required>
+                  <option value="">Select Country *</option>
+                  <option value="Pakistan">Pakistan</option>
+                  <option value="Dubai">Dubai (UAE)</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                </select>
+                <div class="invalid-feedback">Please select country.</div>
+              </div>
+              <div class="col">
+                <select class="form-select" required>
+                  <option value="">Select a state or province *</option>
+                  <option value="Punjab">Punjab</option>
+                  <option value="Sindh">Sindh</option>
+                  <option value="Khyber Pakhtunkhwa">Khyber Pakhtunkhwa</option>
+                  <option value="Balochistan">Balochistan</option>
+                  <option value="Islamabad Capital Territory">Islamabad Capital Territory</option>
+                  <option value="Gilgit-Baltistan">Gilgit-Baltistan</option>
+                  <option value="Azad Jammu & Kashmir">Azad Jammu & Kashmir</option>
+                </select>
+                <div class="invalid-feedback">Please select region.</div>
+              </div>
+            </div>
+
+            <!-- City + Area -->
+            <div class="row g-2 mb-3">
+              <div class="col">
+                <select id="citySelect" class="form-select" required>
+                  <option value="">Select City *</option>
+                  <option value="Karachi">Karachi</option>
+                  <option value="Lahore">Lahore</option>
+                  <option value="Islamabad">Islamabad</option>
+                  <option value="Rawalpindi">Rawalpindi</option>
+                  <option value="Faisalabad">Faisalabad</option>
+                  <option value="Peshawar">Peshawar</option>
+                  <option value="Quetta">Quetta</option>
+                  <option value="Multan">Multan</option>
+                </select>
+                <div class="invalid-feedback">Please select city.</div>
+              </div>
+              <div class="col">
+                <select id="areaSelect" class="form-select" required>
+                  <option value="">Select Area *</option>
+                </select>
+                <div class="invalid-feedback">Please select area.</div>
+              </div>
+            </div>
+
+            <!-- Phone + Postal -->
+            <div class="row g-2 mb-3">
+              <div class="col">
+                <input type="text" class="form-control" placeholder="(For PK): 0300xxxxxxx *" required pattern="^03[0-9]{9}$">
+                <div class="invalid-feedback">Enter a valid phone number (0300xxxxxxx).</div>
+              </div>
+              <div class="col">
+                <input type="text" class="form-control" placeholder="Postal Code" pattern="^[0-9]{5}$">
+                <div class="invalid-feedback">Enter a valid 5-digit postal code.</div>
+              </div>
+            </div>
+
+            <!-- Place Order -->
+            <button type="submit" class="btn btn-submit px-4">Place Order</button>
+          </div>
+
+          <!-- Right Column -->
+          <div class="col-lg-5">
+            <h4>Payment Methods</h4>
+            <div class="payment-methods mb-3">
+              <label><input type="radio" name="payment" required> Cash On Delivery</label><br>
+              <label><input type="radio" name="payment"> PayFast (Bank Accounts)</label><br>
+              <label><input type="radio" name="payment"> PayFast (Wallets)</label><br>
+              <label><input type="radio" name="payment"> PayFast (Visa/Master/UnionPay)</label><br>
+              <label><input type="radio" name="payment"> BaadMay - Installments</label><br>
+              <label><input type="radio" name="payment"> Credit/Debit Card</label>
+              <div class="invalid-feedback">Please select a payment method.</div>
+            </div>
+
+            <div class="discount-box mt-3">
+              <div class="input-group">
+                <input type="text" class="form-control" placeholder="Enter discount code">
+                <button class="btn btn-apply">Apply Code</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Section -->
+  <script>
+    // Progress bar fill
+    document.getElementById("progress-fill").style.width = "100%";
+
+    // City -> Area dynamic dropdown
+    const cityAreas = {
+      "Karachi": ["Gulshan-e-Iqbal", "Clifton", "Saddar", "North Nazimabad", "Defence", "Korangi"],
+      "Lahore": ["Model Town", "Johar Town", "DHA", "Gulberg", "Shahdara", "Cantt"],
+      "Islamabad": ["F-6", "F-7", "G-9", "G-10", "H-8", "I-8"],
+      "Rawalpindi": ["Saddar", "Peshawar Road", "Chaklala", "Westridge", "Bahria Town"],
+      "Faisalabad": ["D Ground", "Madina Town", "Jaranwala Road", "Samanabad", "Peoples Colony"],
+      "Peshawar": ["Hayatabad", "University Town", "Saddar", "Kohat Road", "Ring Road"],
+      "Quetta": ["Sariab Road", "Jinnah Town", "Samungli Road", "Satellite Town"],
+      "Multan": ["Cantt", "Shah Rukn-e-Alam", "New Multan", "Bosan Road", "Gulgasht Colony"]
+    };
+
+    const citySelect = document.getElementById("citySelect");
+    const areaSelect = document.getElementById("areaSelect");
+
+    citySelect.addEventListener("change", function () {
+      areaSelect.innerHTML = '<option value="">Select Area *</option>';
+      if (cityAreas[this.value]) {
+        cityAreas[this.value].forEach(area => {
+          const opt = document.createElement("option");
+          opt.value = area; opt.textContent = area;
+          areaSelect.appendChild(opt);
+        });
+      }
+    });
+
+    // Form validation + success
+    (function () {
+      'use strict'
+      const form = document.getElementById('checkoutForm');
+      const successMessage = document.getElementById('successMessage');
+
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        } else {
+          event.preventDefault();
+          successMessage.classList.remove('d-none');
+          form.classList.add('d-none');
+
+          // ✅ Update Confirmation step
+          const confirmationStep = document.querySelector('.step.active .circle');
+          confirmationStep.textContent = "✓";
+          confirmationStep.style.background = "#28a745";
+        }
+        form.classList.add('was-validated');
+      }, false);
+    })();
+      document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById('checkoutForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function (event) {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      } else {
+        event.preventDefault(); // prevent page reload
+        successMessage.classList.remove('d-none'); // show success
+        form.classList.add('d-none'); // hide form
+
+        // ✅ Change "O" to tick for Confirmation step
+        const confirmationStep = document.querySelector('.step.active .circle');
+        if (confirmationStep) {
+          confirmationStep.textContent = "✓";
+          confirmationStep.style.background = "#28a745"; // Bootstrap green
+          confirmationStep.style.color = "white";
+        }
+      }
+      form.classList.add('was-validated');
+    }, false);
+  });
+  </script>
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</body>
+</html>

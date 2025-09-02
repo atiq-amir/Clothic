@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Clothic</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+        <script src="script.js"></script>
+        <script src="cart.js"></script>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <header>
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm-0 py-2" style="overflow: visible;">
+    <div class="container-fluid">
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center" href="home.html" style="position: relative; z-index: 2;">
+        <img src="logof.png" alt="Clothic" class="logo-img img-fluid">
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Links -->
+      <div class="collapse navbar-collapse justify-content-center" id="nav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link px-lg-3 " href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="summer_ready.html">Summer Ready</a></li>
+          <!-- Featured Categories Dropdown -->
+          <li class="nav-item dropdown"> 
+            <a class="nav-link px-lg-3" href="#" id="featuredDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Featured Categories
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="featuredDropdown">
+              <li><a class="dropdown-item featureddropdown" href="tshirt.html">T-Shirts</a></li>
+              <li><a class="dropdown-item featureddropdown" href="accessories.html">Accessories</a></li>
+              <li><a class="dropdown-item featureddropdown" href="jackets.html">Jackets</a></li>
+              <li><a class="dropdown-item featureddropdown" href="dresse.html">Dresses</a></li>
+            </ul>
+          </li>
+          <!-- End Featured Categories Dropdown -->
+          <li class="nav-item"><a class="nav-link px-lg-3" href="newarrival.html">New Arrivals</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="men.html">Men</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="women.html">Women</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="kids.html">Kids</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="shoes.html">Shoes</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="bags_frangrance.html">Bags &amp; Fragrances</a></li>
+        </ul>
+      </div>
+
+      <!-- Icons Section -->
+      <div class="d-flex align-items-center gap-3">
+        <!-- Heart triggers Offcanvas -->
+        <a href="#" class="nav-link position-relative" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas">
+          <i class="bi bi-heart fs-5"></i>
+          <span class="wishlist-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle">0</span>
+        </a>
+
+        <a href="#" class="nav-link position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+          <i class="bi bi-cart fs-5"></i>
+          <span class="cart-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle">0</span>
+        </a>
+
+       <a href="#" class="text-dark fs-5" data-bs-toggle="modal" data-bs-target="#accountModal">
+  <i class="bi bi-person"></i>
+</a>
+
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+
+
+
+
+ <!-- Wishlist Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistOffcanvas" aria-labelledby="wishlistOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h3 class="offcanvas-title fw-bold" id="wishlistOffcanvasLabel">Your Wishlist</h3>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+ 
+  <div class="offcanvas-body">
+    <i class="bi bi-heart fs-1 text-muted mb-2"></i>
+    <p class="text-muted fw-bold">Your wishlist is currently empty.</p>
+  </div>
+</div>
+
+<!-- Shopping Cart Offcanvas -->
+<div class="offcanvas offcanvas-end cart-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h3 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">Your Cart</h3>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <i class="bi bi-cart fs-1 text-muted mb-2"></i>
+    <p class="text-muted fw-bold">Your cart is currently empty.</p>
+  </div>
+</div>
+
+<!-- User Account Modal -->
+<div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4" style="border-radius: 12px;">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold" id="accountModalLabel">Sign In or Create Account</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- 🔹 Login / Signup Form -->
+        <div id="authForm">
+          <!-- Email -->
+          <div class="mb-3">
+            <input type="email" id="userEmail" class="form-control" placeholder="Email" required>
+          </div>
+          <!-- Password -->
+          <div class="mb-2">
+            <input type="password" id="userPassword" class="form-control" placeholder="Password" required>
+          </div>
+          <!-- Forgot Password -->
+          <p class="text-end mb-4">
+            <a href="#" id="forgotLink" class="text-decoration-none">Forgot Password?</a>
+          </p>
+
+          <!-- Login & Create buttons -->
+          <div class="d-flex gap-2 mb-4">
+            <button class="btn flex-fill" style="background-color:#8BC34A; color:white;" id="loginBtn">LOGIN</button>
+            <button class="btn flex-fill" style="background-color:#8BC34A; color:white;" id="createBtn">CREATE AN ACCOUNT</button>
+          </div>
+        </div>
+
+        <!-- 🔹 Forgot Password Form (hidden initially) -->
+        <div id="forgotForm" class="d-none">
+          <div class="mb-3">
+            <input type="email" id="forgotEmail" class="form-control" placeholder="Enter your registered Email" required>
+          </div>
+          <div class="mb-3">
+            <input type="password" id="newPassword" class="form-control" placeholder="Enter New Password" required>
+          </div>
+          <div class="mb-3">
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm New Password" required>
+          </div>
+          <div class="d-flex gap-2 mb-3">
+            <button class="btn flex-fill btn-secondary" id="backToLogin">Back</button>
+            <button class="btn flex-fill" style="background-color:#8BC34A; color:white;" id="resetBtn">Reset Password</button>
+          </div>
+        </div>
+
+        <!-- 🔹 Feedback -->
+        <div id="authMessage" class="text-center fw-bold"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const loginBtn = document.getElementById('loginBtn');
+  const createBtn = document.getElementById('createBtn');
+  const forgotLink = document.getElementById('forgotLink');
+  const backToLogin = document.getElementById('backToLogin');
+  const resetBtn = document.getElementById('resetBtn');
+  const authMessage = document.getElementById('authMessage');
+
+  const authForm = document.getElementById('authForm');
+  const forgotForm = document.getElementById('forgotForm');
+
+  // 🔹 Switch to Forgot Password Form
+  forgotLink.addEventListener('click', function (e) {
+    e.preventDefault();
+    authForm.classList.add('d-none');
+    forgotForm.classList.remove('d-none');
+    authMessage.textContent = "";
+  });
+
+  // 🔹 Back to Login Form
+  backToLogin.addEventListener('click', function (e) {
+    e.preventDefault();
+    forgotForm.classList.add('d-none');
+    authForm.classList.remove('d-none');
+    authMessage.textContent = "";
+  });
+
+  // 🔹 Login
+  loginBtn.addEventListener('click', function () {
+    const email = document.getElementById('userEmail').value;
+    const password = document.getElementById('userPassword').value;
+
+    const storedUser = JSON.parse(localStorage.getItem(email));
+
+    if (storedUser && storedUser.password === password) {
+      authMessage.style.color = "green";
+      authMessage.textContent = "✅ Login successful!";
+      setTimeout(() => { location.reload(); }, 1500);
+    } else {
+      authMessage.style.color = "red";
+      authMessage.textContent = "❌ Invalid email or password.";
+    }
+  });
+
+  // 🔹 Create Account
+  createBtn.addEventListener('click', function () {
+    const email = document.getElementById('userEmail').value;
+    const password = document.getElementById('userPassword').value;
+
+    if (!email || !password) {
+      authMessage.style.color = "red";
+      authMessage.textContent = "⚠ Please enter email & password.";
+      return;
+    }
+
+    if (localStorage.getItem(email)) {
+      authMessage.style.color = "red";
+      authMessage.textContent = "⚠ Account already exists.";
+    } else {
+      localStorage.setItem(email, JSON.stringify({ email, password }));
+      authMessage.style.color = "green";
+      authMessage.textContent = "✅ Account created! You can now log in.";
+    }
+  });
+
+  // 🔹 Reset Password
+  resetBtn.addEventListener('click', function () {
+    const email = document.getElementById('forgotEmail').value;
+    const newPass = document.getElementById('newPassword').value;
+    const confirmPass = document.getElementById('confirmPassword').value;
+
+    const storedUser = JSON.parse(localStorage.getItem(email));
+
+    if (!storedUser) {
+      authMessage.style.color = "red";
+      authMessage.textContent = "❌ No account found with this email.";
+      return;
+    }
+
+    if (newPass !== confirmPass) {
+      authMessage.style.color = "red";
+      authMessage.textContent = "⚠ Passwords do not match.";
+      return;
+    }
+
+    // Update password
+    storedUser.password = newPass;
+    localStorage.setItem(email, JSON.stringify(storedUser));
+
+    authMessage.style.color = "green";
+    authMessage.textContent = "✅ Password reset successful! Please log in.";
+    
+    // Go back to login form
+    setTimeout(() => {
+      forgotForm.classList.add('d-none');
+      authForm.classList.remove('d-none');
+    }, 1500);
+  });
+</script>
+<div class="container my-1 faqs">
+    <h1 class="mb-2 text-center text-muted">Frequently Asked Questions (FAQs)</h1>
+    <h5 class="mb-4 text-center" style="color: grey;">Where the answer to your question is one click away!</h5>
+
+    <div class="accordion" id="clothicFaqs">
+
+      <!-- How to Order -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOrder">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOrder">
+            How do I place an order?
+          </button>
+        </h2>
+        <div id="collapseOrder" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Browse our collections, select your preferred items, choose size/quantity, and click "Add to Cart". Proceed to checkout, fill in shipping & payment details, and confirm your order.
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingPayment">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePayment">
+            What payment methods do you accept?
+          </button>
+        </h2>
+        <div id="collapsePayment" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            We accept Credit/Debit Cards (Visa, MasterCard, Amex), Bank Transfers, and Cash on Delivery (for orders within Pakistan).
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Security -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingSecure">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSecure">
+            Is my payment information secure on your website?
+          </button>
+        </h2>
+        <div id="collapseSecure" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Yes, we use SSL encryption and secure payment gateways to protect your sensitive information. We never store your card details.
+          </div>
+        </div>
+      </div>
+
+      <!-- International Shipping -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingInternational">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInternational">
+            Do you offer international shipping?
+          </button>
+        </h2>
+        <div id="collapseInternational" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Yes, we ship worldwide. International shipping rates vary by destination and will be calculated at checkout.
+          </div>
+        </div>
+      </div>
+
+      <!-- Shipping Rates -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingRates">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRates">
+            What are your shipping rates and delivery times?
+          </button>
+        </h2>
+        <div id="collapseRates" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Within Pakistan: Delivery in 3–5 working days. Shipping is free on orders above PKR 2,500, otherwise PKR 99.<br>
+            International: 7–14 working days depending on country and courier service.
+          </div>
+        </div>
+      </div>
+
+      <!-- Track Order -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingTrack">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTrack">
+            Can I track my order?
+          </button>
+        </h2>
+        <div id="collapseTrack" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Yes. Once shipped, you’ll receive a tracking number via email/SMS which you can use to track your package online.
+          </div>
+        </div>
+      </div>
+
+      <!-- Return Policy -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingReturn">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseReturn">
+            What is your return policy?
+          </button>
+        </h2>
+        <div id="collapseReturn" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Returns are accepted within 7 days of delivery for defective, incorrect, or unworn items with tags intact. Customized items are non-returnable.
+          </div>
+        </div>
+      </div>
+
+      <!-- Initiate Return -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingReturnProcess">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseReturnProcess">
+            How do I initiate a return or exchange?
+          </button>
+        </h2>
+        <div id="collapseReturnProcess" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Contact our support team via email or phone within 7 days of delivery. You’ll be guided through the return/exchange process.
+          </div>
+        </div>
+      </div>
+
+      <!-- Warranty -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingWarranty">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWarranty">
+            Do you offer a warranty on your products?
+          </button>
+        </h2>
+        <div id="collapseWarranty" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Our clothing items do not carry a warranty. However, we ensure top-quality standards and support replacements for defective pieces.
+          </div>
+        </div>
+      </div>
+
+      <!-- Cancel Order -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingCancel">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCancel">
+            Can I cancel my order after it's been placed?
+          </button>
+        </h2>
+        <div id="collapseCancel" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Yes, but only within 24 hours of placing your order and before dispatch. Contact support immediately to cancel.
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Fees -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingTaxes">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTaxes">
+            Are there any additional taxes or fees on my purchase?
+          </button>
+        </h2>
+        <div id="collapseTaxes" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Prices include applicable local taxes. International customers may be subject to customs duties or VAT as per their country’s laws.
+          </div>
+        </div>
+      </div>
+
+      <!-- Damaged Order -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingDamaged">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDamaged">
+            What should I do if my order arrives damaged or defective?
+          </button>
+        </h2>
+        <div id="collapseDamaged" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Please contact our support team immediately with photos of the damaged/defective product. We’ll arrange a replacement or refund.
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Support -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingSupport">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSupport">
+            How can I contact your customer support?
+          </button>
+        </h2>
+        <div id="collapseSupport" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            You can reach us via email at support@clothic.com, call our helpline, or use the Contact Us form on our website.
+          </div>
+        </div>
+      </div>
+
+      <!-- Physical Store -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingStore">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStore">
+            Do you have a physical store location?
+          </button>
+        </h2>
+        <div id="collapseStore" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Currently, Clothic operates online only. We’ll update customers if physical outlets are launched in the future.
+          </div>
+        </div>
+      </div>
+
+      <!-- Change Shipping Address -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingAddress">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAddress">
+            Can I change the shipping address after placing my order?
+          </button>
+        </h2>
+        <div id="collapseAddress" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Address changes are only possible if the order has not yet been dispatched. Contact our team urgently to request changes.
+          </div>
+        </div>
+      </div>
+
+      <!-- Privacy Policy -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingPrivacy">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePrivacy">
+            What is your privacy policy regarding customer data?
+          </button>
+        </h2>
+        <div id="collapsePrivacy" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            We respect your privacy and never share or sell your data. Please refer to our <a href="privacy.html">Privacy Policy</a> page for details.
+          </div>
+        </div>
+      </div>
+
+      <!-- Gift Wrapping -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingGift">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGift">
+            Do you offer gift wrapping or packaging options?
+          </button>
+        </h2>
+        <div id="collapseGift" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Yes! Gift wrapping is available at checkout for an additional fee. Special packaging is offered during festive seasons.
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Alerts -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingAlerts">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAlerts">
+            Can I sign up for product alerts or notifications?
+          </button>
+        </h2>
+        <div id="collapseAlerts" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Yes, you can subscribe to restock notifications or sign up for email alerts about new arrivals and exclusive deals.
+          </div>
+        </div>
+      </div>
+
+      <!-- Discounts -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingDiscounts">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDiscounts">
+            Are there any discounts or promotions currently available?
+          </button>
+        </h2>
+        <div id="collapseDiscounts" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Yes, we frequently run seasonal sales and promotions. Check our website banners or subscribe to our newsletter to stay updated.
+          </div>
+        </div>
+      </div>
+
+      <!-- Sizing Guide -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingSize">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSize">
+            What is your sizing guide for clothing and apparel?
+          </button>
+        </h2>
+        <div id="collapseSize" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Each product page includes a detailed sizing chart to help you choose the right fit. For further assistance, contact our support team.
+          </div>
+        </div>
+      </div>
+
+      <!-- Unsubscribe -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingUnsubscribe">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUnsubscribe">
+            How can I unsubscribe from your newsletter or promotional emails?
+          </button>
+        </h2>
+        <div id="collapseUnsubscribe" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Each promotional email includes an “Unsubscribe” link. Click it anytime to opt out of future emails.
+          </div>
+        </div>
+      </div>
+
+      <!-- Bulk Orders -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingBulk">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBulk">
+            Do you offer bulk or wholesale pricing?
+          </button>
+        </h2>
+        <div id="collapseBulk" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Yes, we offer special pricing for bulk and wholesale orders. Please contact our sales team for quotations.
+          </div>
+        </div>
+      </div>
+
+      <!-- Backorders -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingBackorders">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBackorders">
+            What is your process for backorders or out-of-stock items?
+          </button>
+        </h2>
+        <div id="collapseBackorders" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            If an item is out of stock, you may sign up for a restock notification. For preorders/backorders, estimated delivery times will be displayed.
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Items -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingCustom">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCustom">
+            Can I return a personalized or custom-made item?
+          </button>
+        </h2>
+        <div id="collapseCustom" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Unfortunately, custom-made or personalized items cannot be returned unless defective or damaged on arrival.
+          </div>
+        </div>
+      </div>
+
+      <!-- Loyalty Program -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingLoyalty">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLoyalty">
+            Do you have a loyalty rewards program for frequent customers?
+          </button>
+        </h2>
+        <div id="collapseLoyalty" class="accordion-collapse collapse" data-bs-parent="#clothicFaqs">
+          <div class="accordion-body">
+            Yes! Clothic Rewards allows frequent shoppers to earn points on every purchase, redeemable for discounts on future orders.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+
+
+
+<footer class="pt-5 pb-3" style="background-color: rgb(251, 243, 213); color: #111;">
+  <div class="container">
+    <div class="row">
+      <!-- Logo & About -->
+      <div class="col-md-3 mb-4">
+        <a href="about.html"><img src="logof.png" alt="Clothic Logo" class="img-fluid mb-3 footer-logo"></a>
+        <p class="text-dark">Elevating your wardrobe with style, comfort, and quality. Discover trends, shop essentials, and dress with confidence.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold text-dark">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="home.html" class="text-dark text-decoration-none footer-hover d-block py-1">Home</a></li>
+          <li><a href="summer_ready.html" class="text-dark text-decoration-none footer-hover d-block py-1">Summar Ready</a></li>
+          <li><a href="newarrival.html" class="text-dark text-decoration-none footer-hover d-block py-1">New Arrivals</a></li>
+          <li><a href="men.html" class="text-dark text-decoration-none footer-hover d-block py-1">Men</a></li>
+          <li><a href="women.html" class="text-dark text-decoration-none footer-hover d-block py-1">Women </a></li>
+          <li><a href="kids.html" class="text-dark text-decoration-none footer-hover d-block py-1">Kids</a></li>
+          <li><a href="shoes.html" class="text-dark text-decoration-none footer-hover d-block py-1">Shoes</a></li>
+          <li><a href="bags_fragrance.html" class="text-dark text-decoration-none footer-hover d-block py-1">Bags & Frangrances</a></li>
+          
+          
+        </ul>
+      </div>
+
+      <!-- Customer Service -->
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold text-dark">Customer Service</h5>
+        <ul class="list-unstyled">
+          <li><a href="faqs.html" class="text-dark text-decoration-none footer-hover d-block py-1">FAQs</a></li>
+          <li><a href="contact.html" class="text-dark text-decoration-none footer-hover d-block py-1">Contact Us</a></li>
+          <li><a href="about.html" class="text-dark text-decoration-none footer-hover d-block py-1">About Us</a></li>
+          <li><a href="shipping.html" class="text-dark text-decoration-none footer-hover d-block py-1">Shipping & Returns</a></li>
+          <li><a href="tc.html" class="text-dark text-decoration-none footer-hover d-block py-1">Terms & Conditions</a></li>
+          <li><a href="pp.html" class="text-dark text-decoration-none footer-hover d-block py-1">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold text-dark">Subscribe</h5>
+        <p class="text-dark">Get updates on new arrivals and exclusive offers.</p>
+        <form class="d-flex">
+          <input type="email" class="form-control me-2 rounded-0" placeholder="Your Email">
+          <button class="btn btn-dark rounded-0 footer-hover-btn" type="submit">→</button>
+        </form>
+      </div>
+    </div>
+
+    <hr class="border-dark">
+
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <p class="mb-0 text-dark">&copy; 2025 Clothic. All rights reserved.</p>
+      </div>
+      <div class="col-md-6 text-md-end mt-3 mt-md-0">
+        <a href="#" class="me-3 footer-hover text-dark fs-5"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="me-3 footer-hover text-dark fs-5"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="footer-hover text-dark fs-5"><i class="bi bi-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<a href="#" class="scroll-to-top">
+  &#8679;
+</a>
+
+
+
+</body>
+</html>

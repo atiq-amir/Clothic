@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Clothic</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+        <script src="script.js"></script>
+        <script src="cart.js"></script>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <header>
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm-0 py-2" style="overflow: visible;">
+    <div class="container-fluid">
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center" href="home.html" style="position: relative; z-index: 2;">
+        <img src="logof.png" alt="Clothic" class="logo-img img-fluid">
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Links -->
+      <div class="collapse navbar-collapse justify-content-center" id="nav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link px-lg-3 active" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="summer_ready.html">Summer Ready</a></li>
+          <!-- Featured Categories Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link px-lg-3" href="#" id="featuredDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Featured Categories
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="featuredDropdown">
+              <li><a class="dropdown-item featureddropdown" href="tshirt.html">T-Shirts</a></li>
+              <li><a class="dropdown-item featureddropdown" href="accessories.html">Accessories</a></li>
+              <li><a class="dropdown-item featureddropdown" href="jackets.html">Jackets</a></li>
+              <li><a class="dropdown-item featureddropdown" href="dresse.html">Dresses</a></li>
+            </ul>
+          </li>
+          <!-- End Featured Categories Dropdown -->
+          <li class="nav-item"><a class="nav-link px-lg-3" href="newarrival.html">New Arrivals</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="men.html">Men</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="women.html">Women</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="kids.html">Kids</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="shoes.html">Shoes</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="bags_frangrance.html">Bags &amp; Fragrances</a></li>
+        </ul>
+      </div>
+
+      <!-- Icons Section -->
+      <div class="d-flex align-items-center gap-3">
+        <!-- Heart triggers Offcanvas -->
+        <a href="#" class="nav-link position-relative" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas">
+          <i class="bi bi-heart fs-5"></i>
+          <span class="wishlist-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle">0</span>
+        </a>
+
+        <a href="#" class="nav-link position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+          <i class="bi bi-cart fs-5"></i>
+          <span class="cart-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle">0</span>
+        </a>
+
+       <a href="#" class="text-dark fs-5" data-bs-toggle="modal" data-bs-target="#accountModal">
+  <i class="bi bi-person"></i>
+</a>
+
+      </div>
+    </div>
+  </nav>
+</header>
+
+ <!-- Wishlist Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistOffcanvas" aria-labelledby="wishlistOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h3 class="offcanvas-title fw-bold" id="wishlistOffcanvasLabel">Your Wishlist</h3>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+ 
+  <div class="offcanvas-body">
+    <i class="bi bi-heart fs-1 text-muted mb-2"></i>
+    <p class="text-muted fw-bold">Your wishlist is currently empty.</p>
+  </div>
+</div>
+
+<!-- Shopping Cart Offcanvas -->
+<div class="offcanvas offcanvas-end cart-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h3 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">Your Cart</h3>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <i class="bi bi-cart fs-1 text-muted mb-2"></i>
+    <p class="text-muted fw-bold">Your cart is currently empty.</p>
+  </div>
+</div>
+
+<!-- User Account Modal -->
+<div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4" style="border-radius: 12px;">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold" id="accountModalLabel">Sign In or Create Account</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- 🔹 Login / Signup Form -->
+        <div id="authForm">
+          <!-- Email -->
+          <div class="mb-3">
+            <input type="email" id="userEmail" class="form-control" placeholder="Email" required>
+          </div>
+          <!-- Password -->
+          <div class="mb-2">
+            <input type="password" id="userPassword" class="form-control" placeholder="Password" required>
+          </div>
+          <!-- Forgot Password -->
+          <p class="text-end mb-4">
+            <a href="#" id="forgotLink" class="text-decoration-none">Forgot Password?</a>
+          </p>
+
+          <!-- Login & Create buttons -->
+          <div class="d-flex gap-2 mb-4">
+            <button class="btn flex-fill" style="background-color:#8BC34A; color:white;" id="loginBtn">LOGIN</button>
+            <button class="btn flex-fill" style="background-color:#8BC34A; color:white;" id="createBtn">CREATE AN ACCOUNT</button>
+          </div>
+        </div>
+
+        <!-- 🔹 Forgot Password Form (hidden initially) -->
+        <div id="forgotForm" class="d-none">
+          <div class="mb-3">
+            <input type="email" id="forgotEmail" class="form-control" placeholder="Enter your registered Email" required>
+          </div>
+          <div class="mb-3">
+            <input type="password" id="newPassword" class="form-control" placeholder="Enter New Password" required>
+          </div>
+          <div class="mb-3">
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm New Password" required>
+          </div>
+          <div class="d-flex gap-2 mb-3">
+            <button class="btn flex-fill btn-secondary" id="backToLogin">Back</button>
+            <button class="btn flex-fill" style="background-color:#8BC34A; color:white;" id="resetBtn">Reset Password</button>
+          </div>
+        </div>
+
+        <!-- 🔹 Feedback -->
+        <div id="authMessage" class="text-center fw-bold"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const loginBtn = document.getElementById('loginBtn');
+  const createBtn = document.getElementById('createBtn');
+  const forgotLink = document.getElementById('forgotLink');
+  const backToLogin = document.getElementById('backToLogin');
+  const resetBtn = document.getElementById('resetBtn');
+  const authMessage = document.getElementById('authMessage');
+
+  const authForm = document.getElementById('authForm');
+  const forgotForm = document.getElementById('forgotForm');
+
+  // 🔹 Switch to Forgot Password Form
+  forgotLink.addEventListener('click', function (e) {
+    e.preventDefault();
+    authForm.classList.add('d-none');
+    forgotForm.classList.remove('d-none');
+    authMessage.textContent = "";
+  });
+
+  // 🔹 Back to Login Form
+  backToLogin.addEventListener('click', function (e) {
+    e.preventDefault();
+    forgotForm.classList.add('d-none');
+    authForm.classList.remove('d-none');
+    authMessage.textContent = "";
+  });
+
+  // 🔹 Login
+  loginBtn.addEventListener('click', function () {
+    const email = document.getElementById('userEmail').value;
+    const password = document.getElementById('userPassword').value;
+
+    const storedUser = JSON.parse(localStorage.getItem(email));
+
+    if (storedUser && storedUser.password === password) {
+      authMessage.style.color = "green";
+      authMessage.textContent = "✅ Login successful!";
+      setTimeout(() => { location.reload(); }, 1500);
+    } else {
+      authMessage.style.color = "red";
+      authMessage.textContent = "❌ Invalid email or password.";
+    }
+  });
+
+  // 🔹 Create Account
+  createBtn.addEventListener('click', function () {
+    const email = document.getElementById('userEmail').value;
+    const password = document.getElementById('userPassword').value;
+
+    if (!email || !password) {
+      authMessage.style.color = "red";
+      authMessage.textContent = "⚠ Please enter email & password.";
+      return;
+    }
+
+    if (localStorage.getItem(email)) {
+      authMessage.style.color = "red";
+      authMessage.textContent = "⚠ Account already exists.";
+    } else {
+      localStorage.setItem(email, JSON.stringify({ email, password }));
+      authMessage.style.color = "green";
+      authMessage.textContent = "✅ Account created! You can now log in.";
+    }
+  });
+
+  // 🔹 Reset Password
+  resetBtn.addEventListener('click', function () {
+    const email = document.getElementById('forgotEmail').value;
+    const newPass = document.getElementById('newPassword').value;
+    const confirmPass = document.getElementById('confirmPassword').value;
+
+    const storedUser = JSON.parse(localStorage.getItem(email));
+
+    if (!storedUser) {
+      authMessage.style.color = "red";
+      authMessage.textContent = "❌ No account found with this email.";
+      return;
+    }
+
+    if (newPass !== confirmPass) {
+      authMessage.style.color = "red";
+      authMessage.textContent = "⚠ Passwords do not match.";
+      return;
+    }
+
+    // Update password
+    storedUser.password = newPass;
+    localStorage.setItem(email, JSON.stringify(storedUser));
+
+    authMessage.style.color = "green";
+    authMessage.textContent = "✅ Password reset successful! Please log in.";
+    
+    // Go back to login form
+    setTimeout(() => {
+      forgotForm.classList.add('d-none');
+      authForm.classList.remove('d-none');
+    }, 1500);
+  });
+</script>
+
+
+
+
+<div id="carouselExampleIndicators" class="carousel slide carouselhome" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="carouselimg1.PNG" class="d-block w-100" alt="First slide">
+    </div>
+    <div class="carousel-item">
+      <img src="carouselimg2.PNG" class="d-block w-100" alt="Second slide">
+    </div>
+    <div class="carousel-item">
+      <img src="carouselimg3.PNG" class="d-block w-100" alt="Third slide">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<section class="container on-sale-section my-5">
+  <h3 class="text-center fw-bold mb-4">ON SALE - UPTO 70% OFF</h3>
+  <div class="row g-4">
+
+    <!-- Card 1 -->
+    <div class="col-12 col-md-4">
+      <div class="custom-sale-card">
+        <div class="sale-img-wrapper">
+          <a href="women.html"><img src="img.png" alt="Unstitched" class="img-fluid sale-img" /></a>
+          <div class="sale-overlay">
+            <a href="women.html"><span class="overlay-text">Women</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-12 col-md-4">
+      <div class="custom-sale-card">
+        <div class="sale-img-wrapper">
+          <a href="men.html"><img src="img1.webp" alt="Men" class="img-fluid sale-img" /></a>
+          <div class="sale-overlay">
+            <a href="men.html"><span class="overlay-text">Men</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-12 col-md-4">
+      <div class="custom-sale-card">
+        <div class="sale-img-wrapper">
+          <a href="kids.html"><img src="pic5.webp" alt="Kids" class="img-fluid sale-img" /></a>
+          <div class="sale-overlay">
+            <a href="kids.html"><span class="overlay-text">Kids</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+     <div class="container my-5">
+    <h3 class="text-center fw-bold mb-4">Featured Categories</h3>
+    <div class="row g-3 justify-content-center">
+
+        <!-- T-Shirts -->
+        <div class="col-6 col-md-3">
+            <div class="image-wrapper">
+                <a href="tshirt.html"><img src="tshirt1.png" class="img-fluid" alt="T-Shirts"></a>
+                <a href="tshirt.html"><div class="overlay-text">T-SHIRTS</div></a>
+            </div>
+        </div>
+
+        <!-- Accessories -->
+        <div class="col-6 col-md-3">
+            <div class="image-wrapper">
+                <a href="accessories.html"><img src="accessories.webp" class="img-fluid" alt="Accessories"></a>
+                <a href="accessories.html"><div class="overlay-text">ACCESSORIES</div></a>
+            </div>
+        </div>
+
+        <!-- Jackets -->
+        <div class="col-6 col-md-3">
+            <div class="image-wrapper">
+                <a href="jackets.html"><img src="jackets.webp" class="img-fluid" alt="Jackets"></a>
+                <a href="jackets.html"><div class="overlay-text">JACKETS</div></a>
+            </div>
+        </div>
+
+        <!-- Dresses -->
+        <div class="col-6 col-md-3">
+            <div class="image-wrapper">
+                <a href="dresse.html"><img src="dressw8.png" class="img-fluid" alt="Dresses"></a>
+                <a href="dresse.html"><div class="overlay-text">DRESSES</div></a>
+            </div>
+        </div>
+
+    </div>
+</div>
+        <div class="container py-5">
+  <div class="row align-items-center">
+    <!-- Text Section -->
+    <div class="col-lg-6 col-md-12 mb-4 mb-lg-0" data-aos="fade-right">
+      <h3 class="mb-3 fw-bold">New Arrivals</h3>
+      <p class="mb-4">
+        Discover the latest collection from <strong>Clothic</strong> — where timeless style meets modern trends. 
+        Our new arrivals feature premium fabrics, versatile designs, and statement pieces perfect for every 
+        season. Whether you're dressing up for an event or keeping it casual, Clothic’s fresh looks will keep 
+        you ahead in fashion.
+      </p>
+      <a class="text-decoration-none text-dark" href="newarrival.html"><button class="btn new-arrival px-4 py-2">Shop Now</button></a>
+
+    </div>
+
+    <!-- Video Section -->
+    <div class="col-lg-6 col-md-12" data-aos="fade-left">
+      <video src="newarrivals.mp4" class="img-fluid rounded shadow" autoplay muted loop></video>
+    </div>
+  </div>
+</div>
+    <section class="container-fluid p-0">
+  
+</section>
+    <section class="container py-5">
+  <div class="text-center fw-bold mb-5">
+    <h3>What Our Customers Say</h3>
+    <p class="text-muted">Real feedback from happy Clothic shoppers</p>
+  </div>
+
+  <div id="reviewCarousel" class="carousel slide" data-bs-ride="carousel">
+    
+    <!-- Dots Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="2"></button>
+      <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="3"></button>
+      <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="4"></button>
+      <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="5"></button>
+      <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="6"></button>
+      <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="7"></button>
+      <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="8"></button>
+      <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="9"></button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner text-center">
+
+      <div class="carousel-item active">
+        <div class="review-card mx-auto">
+          <p>"Absolutely love Clothic’s latest arrivals! The detailing is flawless and the colors are even more vibrant in person."</p>
+          <h6>— Ayesha T. – Faisalabad, Pakistan</h6>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="review-card mx-auto">
+          <p>"Ordered from overseas and the delivery was smooth. The quality is exceptional and worth every penny."</p>
+          <h6>— Omar H. – Dubai, UAE</h6>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="review-card mx-auto">
+          <p>"Finally, a brand that understands modern Pakistani fashion! My kurta set is elegant and super comfortable."</p>
+          <h6>— Nadia B. – Karachi, Pakistan</h6>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="review-card mx-auto">
+          <p>"Clothic nailed it with their men’s casual collection. The shirts are soft, breathable, and fit perfectly."</p>
+          <h6>— Zain M. – Lahore, Pakistan</h6>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="review-card mx-auto">
+          <p>"The packaging alone made me feel like I was receiving a luxury product. The clothes? Even better!"</p>
+          <h6>— Sana L. – Islamabad, Pakistan</h6>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="review-card mx-auto">
+          <p>"Found Clothic through Instagram and took a chance—glad I did! The fabric and stitching are top-notch."</p>
+          <h6>— Rehan S. – Manchester, UK</h6>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="review-card mx-auto">
+          <p>"The unstitched fabric is premium and easy to tailor. The colors don’t fade after multiple washes."</p>
+          <h6>— Maria J. – Multan, Pakistan</h6>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="review-card mx-auto">
+          <p>"Great customer service! They answered all my sizing questions and the delivery was right on time."</p>
+          <h6>— Ali K. – Doha, Qatar</h6>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="review-card mx-auto">
+          <p>"Every time I wear Clothic, people ask where I got my outfit. Stylish, comfortable, and affordable!"</p>
+          <h6>— Hira Q. – Hyderabad, Pakistan</h6>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="review-card mx-auto">
+          <p>"Even in colder weather, Clothic’s winter line keeps me warm without compromising style."</p>
+          <h6>— Saad F. – Gilgit, Pakistan</h6>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<footer class="pt-5 pb-3" style="background-color: rgb(251, 243, 213); color: #111;">
+  <div class="container">
+    <div class="row">
+      <!-- Logo & About -->
+      <div class="col-md-3 mb-4">
+        <a href="about.html"><img src="logof.png" alt="Clothic Logo" class="img-fluid mb-3 footer-logo"></a>
+        <p class="text-dark">Elevating your wardrobe with style, comfort, and quality. Discover trends, shop essentials, and dress with confidence.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold text-dark">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="home.html" class="text-dark text-decoration-none footer-hover d-block py-1">Home</a></li>
+          <li><a href="summer_ready.html" class="text-dark text-decoration-none footer-hover d-block py-1">Summar Ready</a></li>
+          <li><a href="newarrival.html" class="text-dark text-decoration-none footer-hover d-block py-1">New Arrivals</a></li>
+          <li><a href="men.html" class="text-dark text-decoration-none footer-hover d-block py-1">Men</a></li>
+          <li><a href="women.html" class="text-dark text-decoration-none footer-hover d-block py-1">Women </a></li>
+          <li><a href="kids.html" class="text-dark text-decoration-none footer-hover d-block py-1">Kids</a></li>
+          <li><a href="shoes.html" class="text-dark text-decoration-none footer-hover d-block py-1">Shoes</a></li>
+          <li><a href="bags_fragrance.html" class="text-dark text-decoration-none footer-hover d-block py-1">Bags & Frangrances</a></li>
+          
+          
+        </ul>
+      </div>
+
+      <!-- Customer Service -->
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold text-dark">Customer Service</h5>
+        <ul class="list-unstyled">
+          <li><a href="faqs.html" class="text-dark text-decoration-none footer-hover d-block py-1">FAQs</a></li>
+          <li><a href="contact.html" class="text-dark text-decoration-none footer-hover d-block py-1">Contact Us</a></li>
+          <li><a href="about.html" class="text-dark text-decoration-none footer-hover d-block py-1">About Us</a></li>
+          <li><a href="shipping.html" class="text-dark text-decoration-none footer-hover d-block py-1">Shipping & Returns</a></li>
+          <li><a href="tc.html" class="text-dark text-decoration-none footer-hover d-block py-1">Terms & Conditions</a></li>
+          <li><a href="pp.html" class="text-dark text-decoration-none footer-hover d-block py-1">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold text-dark">Subscribe</h5>
+        <p class="text-dark">Get updates on new arrivals and exclusive offers.</p>
+        <form class="d-flex">
+          <input type="email" class="form-control me-2 rounded-0" placeholder="Your Email">
+          <button class="btn btn-dark rounded-0 footer-hover-btn" type="submit">→</button>
+        </form>
+      </div>
+    </div>
+
+    <hr class="border-dark">
+
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <p class="mb-0 text-dark">&copy; 2025 Clothic. All rights reserved.</p>
+      </div>
+      <div class="col-md-6 text-md-end mt-3 mt-md-0">
+        <a href="#" class="me-3 footer-hover text-dark fs-5"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="me-3 footer-hover text-dark fs-5"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="footer-hover text-dark fs-5"><i class="bi bi-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="scroll-to-top">
+  &#8679;
+</a>
+
+
+</body>
+</html>

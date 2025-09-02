@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women - Clothic</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+        <script src="script.js"></script>
+        <script src="cart.js"></script>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <header>
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm-0 py-2" style="overflow: visible;">
+    <div class="container-fluid">
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center" href="home.html" style="position: relative; z-index: 2;">
+        <img src="logof.png" alt="Clothic" class="logo-img img-fluid">
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Links -->
+      <div class="collapse navbar-collapse justify-content-center" id="nav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link px-lg-3 " href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="summer_ready.html">Summer Ready</a></li>
+          <!-- Featured Categories Dropdown -->
+          <li class="nav-item dropdown"> 
+            <a class="nav-link px-lg-3" href="#" id="featuredDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Featured Categories
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="featuredDropdown">
+              <li><a class="dropdown-item featureddropdown" href="tshirt.html">T-Shirts</a></li>
+              <li><a class="dropdown-item featureddropdown" href="accessories.html">Accessories</a></li>
+              <li><a class="dropdown-item featureddropdown" href="jackets.html">Jackets</a></li>
+              <li><a class="dropdown-item featureddropdown" href="dresse.html">Dresses</a></li>
+            </ul>
+          </li>
+          <!-- End Featured Categories Dropdown -->
+          <li class="nav-item"><a class="nav-link px-lg-3" href="newarrival.html">New Arrivals</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="men.html">Men</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3 active" href="women.html">Women</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="kids.html">Kids</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="shoes.html">Shoes</a></li>
+          <li class="nav-item"><a class="nav-link px-lg-3" href="bags_frangrance.html">Bags &amp; Fragrances</a></li>
+        </ul>
+      </div>
+
+      <!-- Icons Section -->
+      <div class="d-flex align-items-center gap-3">
+        <!-- Heart triggers Offcanvas -->
+        <a href="#" class="nav-link position-relative" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas">
+          <i class="bi bi-heart fs-5"></i>
+          <span class="wishlist-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle">0</span>
+        </a>
+
+        <a href="#" class="nav-link position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+          <i class="bi bi-cart fs-5"></i>
+          <span class="cart-count badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle">0</span>
+        </a>
+
+       <a href="#" class="text-dark fs-5" data-bs-toggle="modal" data-bs-target="#accountModal">
+  <i class="bi bi-person"></i>
+</a>
+
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+
+
+
+ <!-- Wishlist Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistOffcanvas" aria-labelledby="wishlistOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h3 class="offcanvas-title fw-bold" id="wishlistOffcanvasLabel">Your Wishlist</h3>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+ 
+  <div class="offcanvas-body">
+    <i class="bi bi-heart fs-1 text-muted mb-2"></i>
+    <p class="text-muted fw-bold">Your wishlist is currently empty.</p>
+  </div>
+</div>
+
+<!-- Shopping Cart Offcanvas -->
+<div class="offcanvas offcanvas-end cart-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h3 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">Your Cart</h3>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <i class="bi bi-cart fs-1 text-muted mb-2"></i>
+    <p class="text-muted fw-bold">Your cart is currently empty.</p>
+  </div>
+</div>
+
+<!-- User Account Modal -->
+<div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4" style="border-radius: 12px;">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold" id="accountModalLabel">Sign In or Create Account</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- 🔹 Login / Signup Form -->
+        <div id="authForm">
+          <!-- Email -->
+          <div class="mb-3">
+            <input type="email" id="userEmail" class="form-control" placeholder="Email" required>
+          </div>
+          <!-- Password -->
+          <div class="mb-2">
+            <input type="password" id="userPassword" class="form-control" placeholder="Password" required>
+          </div>
+          <!-- Forgot Password -->
+          <p class="text-end mb-4">
+            <a href="#" id="forgotLink" class="text-decoration-none">Forgot Password?</a>
+          </p>
+
+          <!-- Login & Create buttons -->
+          <div class="d-flex gap-2 mb-4">
+            <button class="btn flex-fill" style="background-color:#8BC34A; color:white;" id="loginBtn">LOGIN</button>
+            <button class="btn flex-fill" style="background-color:#8BC34A; color:white;" id="createBtn">CREATE AN ACCOUNT</button>
+          </div>
+        </div>
+
+        <!-- 🔹 Forgot Password Form (hidden initially) -->
+        <div id="forgotForm" class="d-none">
+          <div class="mb-3">
+            <input type="email" id="forgotEmail" class="form-control" placeholder="Enter your registered Email" required>
+          </div>
+          <div class="mb-3">
+            <input type="password" id="newPassword" class="form-control" placeholder="Enter New Password" required>
+          </div>
+          <div class="mb-3">
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm New Password" required>
+          </div>
+          <div class="d-flex gap-2 mb-3">
+            <button class="btn flex-fill btn-secondary" id="backToLogin">Back</button>
+            <button class="btn flex-fill" style="background-color:#8BC34A; color:white;" id="resetBtn">Reset Password</button>
+          </div>
+        </div>
+
+        <!-- 🔹 Feedback -->
+        <div id="authMessage" class="text-center fw-bold"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const loginBtn = document.getElementById('loginBtn');
+  const createBtn = document.getElementById('createBtn');
+  const forgotLink = document.getElementById('forgotLink');
+  const backToLogin = document.getElementById('backToLogin');
+  const resetBtn = document.getElementById('resetBtn');
+  const authMessage = document.getElementById('authMessage');
+
+  const authForm = document.getElementById('authForm');
+  const forgotForm = document.getElementById('forgotForm');
+
+  // 🔹 Switch to Forgot Password Form
+  forgotLink.addEventListener('click', function (e) {
+    e.preventDefault();
+    authForm.classList.add('d-none');
+    forgotForm.classList.remove('d-none');
+    authMessage.textContent = "";
+  });
+
+  // 🔹 Back to Login Form
+  backToLogin.addEventListener('click', function (e) {
+    e.preventDefault();
+    forgotForm.classList.add('d-none');
+    authForm.classList.remove('d-none');
+    authMessage.textContent = "";
+  });
+
+  // 🔹 Login
+  loginBtn.addEventListener('click', function () {
+    const email = document.getElementById('userEmail').value;
+    const password = document.getElementById('userPassword').value;
+
+    const storedUser = JSON.parse(localStorage.getItem(email));
+
+    if (storedUser && storedUser.password === password) {
+      authMessage.style.color = "green";
+      authMessage.textContent = "✅ Login successful!";
+      setTimeout(() => { location.reload(); }, 1500);
+    } else {
+      authMessage.style.color = "red";
+      authMessage.textContent = "❌ Invalid email or password.";
+    }
+  });
+
+  // 🔹 Create Account
+  createBtn.addEventListener('click', function () {
+    const email = document.getElementById('userEmail').value;
+    const password = document.getElementById('userPassword').value;
+
+    if (!email || !password) {
+      authMessage.style.color = "red";
+      authMessage.textContent = "⚠ Please enter email & password.";
+      return;
+    }
+
+    if (localStorage.getItem(email)) {
+      authMessage.style.color = "red";
+      authMessage.textContent = "⚠ Account already exists.";
+    } else {
+      localStorage.setItem(email, JSON.stringify({ email, password }));
+      authMessage.style.color = "green";
+      authMessage.textContent = "✅ Account created! You can now log in.";
+    }
+  });
+
+  // 🔹 Reset Password
+  resetBtn.addEventListener('click', function () {
+    const email = document.getElementById('forgotEmail').value;
+    const newPass = document.getElementById('newPassword').value;
+    const confirmPass = document.getElementById('confirmPassword').value;
+
+    const storedUser = JSON.parse(localStorage.getItem(email));
+
+    if (!storedUser) {
+      authMessage.style.color = "red";
+      authMessage.textContent = "❌ No account found with this email.";
+      return;
+    }
+
+    if (newPass !== confirmPass) {
+      authMessage.style.color = "red";
+      authMessage.textContent = "⚠ Passwords do not match.";
+      return;
+    }
+
+    // Update password
+    storedUser.password = newPass;
+    localStorage.setItem(email, JSON.stringify(storedUser));
+
+    authMessage.style.color = "green";
+    authMessage.textContent = "✅ Password reset successful! Please log in.";
+    
+    // Go back to login form
+    setTimeout(() => {
+      forgotForm.classList.add('d-none');
+      authForm.classList.remove('d-none');
+    }, 1500);
+  });
+</script>
+
+
+
+<div class="container my-5">
+  <div class="row text-center g-4 navicons">
+
+    <!-- Category 1 -->
+    <div class="col-6 col-md-3 col-lg-2">
+      <div class="category-card">
+        <a href="summer_ready.html"><img src="summerwearcoverimg.jpg" alt="Unstitched" class="img-fluid rounded-4"></a>
+        <p>Summer Ready</p>
+      </div>
+    </div>
+
+    <!-- Category 2 -->
+    <div class="col-6 col-md-3 col-lg-2">
+      <div class="category-card">
+        <a href="tshirt.html"><img src="tshirtcoverimg.jpg" alt="Unstitched-to-Stitched" class="img-fluid rounded-4"></a>
+        <p>T-Shirts</p>
+      </div>
+    </div>
+
+    <!-- Category 3 -->
+    <div class="col-6 col-md-3 col-lg-2">
+      <div class="category-card">
+        <a href="jackets.html"><img src="jacketscoverimg.png" alt="Ready to Wear" class="img-fluid rounded-4"></a>
+        <p>Jackets</p>
+      </div>
+    </div>
+
+    <!-- Category 4 -->
+    <div class="col-6 col-md-3 col-lg-2">
+      <div class="category-card">
+        <a href="dresse.html"><img src="dressescoverimg.jpg" alt="Man" class="img-fluid rounded-4"></a>
+        <p>Dresses</p>
+      </div>
+    </div>
+
+    <!-- Category 5 -->
+    <div class="col-6 col-md-3 col-lg-2">
+      <div class="category-card">
+        <a href="newarrival.html"><img src="newarrivalscoverimg.jpg" alt="Men's Unstitched" class="img-fluid rounded-4"></a>
+        <p>New Arrivals</p>
+      </div>
+    </div>
+
+    <!-- Category 6 -->
+    <div class="col-6 col-md-3 col-lg-2">
+      <div class="category-card">
+        <a href="men.html"><img src="mencoverimg.jpg" alt="Salt" class="img-fluid rounded-4"></a>
+        <p>Men</p>
+      </div>
+    </div>
+
+    <!-- Category 7 -->
+    <div class="col-6 col-md-3 col-lg-2">
+      <div class="category-card">
+        <a href="women.html"><img src="womencoverimg.jpg" alt="Home" class="img-fluid rounded-4"></a>
+        <p>Women</p>
+      </div>
+    </div>
+
+    <!-- Category 8 -->
+    <div class="col-6 col-md-3 col-lg-2">
+      <div class="category-card">
+        <a href="kids.html"><img src="kidscoverimg.jpg" alt="Fragrances" class="img-fluid rounded-4"></a>
+        <p>Kids</p>
+      </div>
+    </div>
+
+    <!-- Category 9 -->
+    <div class="col-6 col-md-3 col-lg-2">
+      <div class="category-card">
+        <a href="bags_frangrance.html"><img src="bags&fragrancecoverimg.jpg" alt="Shoes & Bags" class="img-fluid rounded-4"></a>
+        <p>Bags & Fragrances</p>
+      </div>
+    </div>
+
+    <!-- Category 10 -->
+    <div class="col-6 col-md-3 col-lg-2">
+      <div class="category-card">
+        <a href="accessories.html"><img src="accessoriescoverimg.png" alt="Kids" class="img-fluid rounded-4"></a>
+        <p>Accessories</p>
+      </div>
+    </div>
+    <!-- Category 11 -->
+    <div class="col-6 col-md-3 col-lg-2">
+      <div class="category-card">
+        <a href="shoes.html"><img src="shoescoverimg.jpg" alt="Kids" class="img-fluid rounded-4"></a>
+        <p>Shoes</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="container text-center my-4">
+
+  <!-- First Row -->
+  <div class="d-flex justify-content-center gap-3 mb-3 flex-wrap">
+    
+    <a class="text-decoration-none text-dark" href="#tshirts"><button class="btn menpage">Blouses & T-Shirts</button></a>
+    <a class="text-decoration-none text-dark" href="#jeans"><button class="btn menpage">Dresses & Jumpsuits</button></a>
+    <a class="text-decoration-none text-dark" href="#jackets"><button class="btn menpage">Jeans & Pants</button></a>
+  </div>
+
+  <!-- Second Row -->
+  <div class="d-flex justify-content-center gap-3 flex-wrap">
+    
+    <a href="#suits"><button class="btn menpage">Jackets & Coats</button></a>
+    <a href="#casual"><button class="btn menpage">Casual Wear</button></a>
+    <a href="#shoes"><button class="btn menpage">Shoes & Accessories</button></a>
+    
+  </div>
+
+</div>
+
+
+<div class="container my-4">
+
+  <!-- Section Heading -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Blouses & T-Shirts</h2>
+  </div>
+
+  <!-- Product Grid -->
+  <div id="tshirts" class="row g-4 summerready">
+
+    <!-- Product 1 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="blouse1.png" class="card-img-top img-fluid product-img" alt="Casual Slim Fit Blouse">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Casual Slim Fit Blouse</p>
+          <p class="fw-bold mb-0">PKR 2,450</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="blouse2.png" class="card-img-top img-fluid product-img" alt="Classic White Formal Blouse">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Classic White Formal Blouse</p>
+          <p class="fw-bold mb-0">PKR 2,999</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="blouse3.png" class="card-img-top img-fluid product-img" alt="Checkered Cotton Blouse">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Checkered Cotton Blouse</p>
+          <p class="fw-bold mb-0">PKR 2,650</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="blouse4.png" class="card-img-top img-fluid product-img" alt="Denim Button-Down Blouse">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Denim Button-Down Blouse</p>
+          <p class="fw-bold mb-0">PKR 3,150</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="blouse5.png" class="card-img-top img-fluid product-img" alt="Striped Cotton T-Shirt">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Striped Cotton T-Shirt</p>
+          <p class="fw-bold mb-0">PKR 2,350</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="blouse6.png" class="card-img-top img-fluid product-img" alt="Relaxed Everyday T-Shirt">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Relaxed Everyday T-Shirt</p>
+          <p class="fw-bold mb-0">PKR 2,199</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 7 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="woemnshirt7.png" class="card-img-top img-fluid product-img" alt="Half-Sleeve Casual T-Shirt">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Half-Sleeve Casual T-Shirt</p>
+          <p class="fw-bold mb-0">PKR 1,950</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 8 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="womenshirt8.png" class="card-img-top img-fluid product-img" alt="Office Wear Blouse">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Office Wear Blouse</p>
+          <p class="fw-bold mb-0">PKR 2,799</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 9 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="womenshirt5.png" class="card-img-top img-fluid product-img" alt="Solid Brown T-Shirt">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Solid Brown T-Shirt</p>
+          <p class="fw-bold mb-0">PKR 2,099</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 10 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="womenshirt3.png" class="card-img-top img-fluid product-img" alt="Striped Casual T-Shirt">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Striped Casual T-Shirt</p>
+          <p class="fw-bold mb-0">PKR 2,350</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 11 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="womentshirt1.png" class="card-img-top img-fluid product-img" alt="Classic Fit T-Shirt">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Classic Fit T-Shirt</p>
+          <p class="fw-bold mb-0">PKR 2,499</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 12 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="womenshirt3.png" class="card-img-top img-fluid product-img" alt="Printed Casual T-Shirt">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Printed Casual T-Shirt</p>
+          <p class="fw-bold mb-0">PKR 2,799</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container my-4">
+
+  <!-- Section Heading -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Dresses & Jumpsuits</h2>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="row g-4 summerready">
+
+  <!-- Product 1 -->
+  <div id="jeans" class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="dressw1.png" class="card-img-top img-fluid product-img" alt="Embroidered Lawn Suit (3-Piece)">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Embroidered Lawn Suit (3-Piece)</p>
+        <p class="fw-bold mb-0">PKR 4,250</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 2 -->
+  <div id="dress2" class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="dressw2.png" class="card-img-top img-fluid product-img" alt="Chiffon Embroidered Maxi Dress">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Chiffon Embroidered Maxi Dress</p>
+        <p class="fw-bold mb-0">PKR 5,499</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 3 -->
+  <div id="dress3" class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="dressw3.png" class="card-img-top img-fluid product-img" alt="Cotton Kurti with Dupatta">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Cotton Kurti with Dupatta</p>
+        <p class="fw-bold mb-0">PKR 3,950</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 4 -->
+  <div id="dress4" class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="dressw4.png" class="card-img-top img-fluid product-img" alt="Formal Silk Anarkali Dress">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Formal Silk Anarkali Dress</p>
+        <p class="fw-bold mb-0">PKR 6,199</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 5 -->
+  <div id="jumpsuit1" class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="jumpsuit1.png" class="card-img-top img-fluid product-img" alt="Casual Belted Jumpsuit">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Casual Belted Jumpsuit</p>
+        <p class="fw-bold mb-0">PKR 3,750</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 6 -->
+  <div id="jumpsuit2" class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="jumpsuit2.png" class="card-img-top img-fluid product-img" alt="Denim Overall Jumpsuit">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Denim Overall Jumpsuit</p>
+        <p class="fw-bold mb-0">PKR 4,299</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 7 -->
+  <div id="jumpsuit3" class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="jumpsuit3.png" class="card-img-top img-fluid product-img" alt="Printed Sleeveless Jumpsuit">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Printed Sleeveless Jumpsuit</p>
+        <p class="fw-bold mb-0">PKR 3,999</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 8 -->
+  <div id="jumpsuit4" class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="jumpsuit4.png" class="card-img-top img-fluid product-img" alt="Formal Black Wide-Leg Jumpsuit">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Formal Black Wide-Leg Jumpsuit</p>
+        <p class="fw-bold mb-0">PKR 5,250</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+
+<div class="container my-4">
+
+  <!-- Section Heading -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Jeans & Pants</h2>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="row g-4 summerready">
+
+    <!-- Jeans 1 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="wj1.png" class="card-img-top img-fluid product-img" alt="Slim Fit Blue Jeans">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Baggy Fit Blue Jeans</p>
+          <p class="fw-bold mb-0">PKR 3,999</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jeans 2 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="wj2.png" class="card-img-top img-fluid product-img" alt="High Waist Mom Jeans">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">High Waist Mom Jeans</p>
+          <p class="fw-bold mb-0">PKR 4,499</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jeans 3 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="wj3.png" class="card-img-top img-fluid product-img" alt="Ripped Skinny Jeans">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Color-Dyed Denim Baggy Jeans</p>
+          <p class="fw-bold mb-0">PKR 4,799</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jeans 4 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="wj4.png" class="card-img-top img-fluid product-img" alt="Wide Leg Denim Jeans">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Wide Leg Denim Jeans</p>
+          <p class="fw-bold mb-0">PKR 4,299</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pants 1 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="wj5.png" class="card-img-top img-fluid product-img" alt="Classic Black Trousers">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Classic Black Trousers</p>
+          <p class="fw-bold mb-0">PKR 3,499</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pants 2 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="wj6.png" class="card-img-top img-fluid product-img" alt="Formal Grey Pants">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Formal Green Pants</p>
+          <p class="fw-bold mb-0">PKR 3,799</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pants 3 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="wj7.png" class="card-img-top img-fluid product-img" alt="Wide Leg Palazzo Pants">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Wide Leg Palazzo Pants</p>
+          <p class="fw-bold mb-0">PKR 3,999</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pants 4 -->
+    <div class="col-md-3 col-sm-6">
+      <div class="card product-card h-100 text-center">
+        <img src="wj8.png" class="card-img-top img-fluid product-img" alt="Slim Fit Formal Pants">
+        <div class="card-body">
+          <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+          <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+          <p class="card-text mb-1">Slim Fit Formal Pants</p>
+          <p class="fw-bold mb-0">PKR 4,199</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="container my-4">
+
+  <!-- Section Heading -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Jackets & Coats</h2>
+  </div>
+
+  <!-- Product Grid -->
+ <div class="row g-4 summerready">
+
+  <!-- Jacket 1 -->
+  <div id="suits" class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="jacketw1.png" class="card-img-top img-fluid product-img" alt="Beige Casual Jacket">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Beige Casual Jacket</p>
+        <p class="fw-bold mb-0">PKR 5,499</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jacket 2 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="jacketw2.png" class="card-img-top img-fluid product-img" alt="Classic Black Leather Jacket">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Classic White Leather Jacket</p>
+        <p class="fw-bold mb-0">PKR 7,999</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jacket 3 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="jacketw3.png" class="card-img-top img-fluid product-img" alt="Grey Puffer Jacket">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Blue Puffer Jacket</p>
+        <p class="fw-bold mb-0">PKR 6,499</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jacket 4 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="jacketw4.png" class="card-img-top img-fluid product-img" alt="Formal Black Blazer Jacket">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Formal Black Blazer Jacket</p>
+        <p class="fw-bold mb-0">PKR 8,999</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coat 1 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="jacketw6.png" class="card-img-top img-fluid product-img" alt="Blue Wool Coat">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Light-Green Wool Coat</p>
+        <p class="fw-bold mb-0">PKR 9,499</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coat 2 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="coat1.png" class="card-img-top img-fluid product-img" alt="Beige Trench Coat">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Black Trench Coat</p>
+        <p class="fw-bold mb-0">PKR 10,499</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coat 3 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="coat2.png" class="card-img-top img-fluid product-img" alt="Classic Black Overcoat">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Classic Blue Overcoat</p>
+        <p class="fw-bold mb-0">PKR 11,999</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coat 4 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="coat3.png" class="card-img-top img-fluid product-img" alt="Brown Longline Coat">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Black Longline Coat</p>
+        <p class="fw-bold mb-0">PKR 12,499</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="container my-4">
+
+  <!-- Section Heading -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Casual Wear</h2>
+  </div>
+
+  <!-- Product Grid -->
+ <div class="row g-4 summerready">
+
+  <!-- Suit 1 -->
+  <div id="casual" class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="na6.png" class="card-img-top img-fluid product-img" alt="Beige Embroidered Lawn Suit">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Beige Embroidered Lawn Suit</p>
+        <p class="fw-bold mb-0">PKR 5,499</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suit 2 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="na7.png" class="card-img-top img-fluid product-img" alt="White Chiffon 3pc Suit">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Lime Green Chiffon Suit</p>
+        <p class="fw-bold mb-0">PKR 7,999</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suit 3 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="na8.png" class="card-img-top img-fluid product-img" alt="Blue Printed Cotton 3pc Suit">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Blue Printed Cotton Suit</p>
+        <p class="fw-bold mb-0">PKR 6,499</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suit 4 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="na9.png" class="card-img-top img-fluid product-img" alt="Black Formal Embroidered 3pc Suit">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Moon White Embroidered Suit</p>
+        <p class="fw-bold mb-0">PKR 8,999</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suit 5 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="na10.png" class="card-img-top img-fluid product-img" alt="Light Green Embroidered Lawn 3pc Suit">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Light Green Embroidered Suit</p>
+        <p class="fw-bold mb-0">PKR 9,499</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suit 6 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="na11.png" class="card-img-top img-fluid product-img" alt="Black Chiffon Party Wear 3pc Suit">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Black Chiffon Party Wear Suit</p>
+        <p class="fw-bold mb-0">PKR 10,499</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suit 7 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="na12.png" class="card-img-top img-fluid product-img" alt="Blue Formal Embroidered 3pc Suit">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Green Leaf Embroidered Suit</p>
+        <p class="fw-bold mb-0">PKR 11,999</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suit 8 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="nana.png" class="card-img-top img-fluid product-img" alt="Black Longline Embroidered 3pc Suit">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Black Longline Embroidered Suit</p>
+        <p class="fw-bold mb-0">PKR 12,499</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="container my-4">
+
+  <!-- Section Heading -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Shoes & Accessories</h2>
+  </div>
+
+  <!-- Product Grid -->
+ <div class="row g-4 summerready">
+
+  <!-- Product 1 -->
+  <div id="shoes" class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="shoesw1.png" class="card-img-top img-fluid product-img" alt="Men's Running Sneakers">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Casual White Sneakers</p>
+        <p class="fw-bold mb-0">PKR 4,950</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="shoesw2.png" class="card-img-top img-fluid product-img" alt="Leather Loafers">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Classic Leather Sneakers</p>
+        <p class="fw-bold mb-0">PKR 6,250</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="shoesw4.png" class="card-img-top img-fluid product-img" alt="Casual White Sneakers">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Casual Black Loafers</p>
+        <p class="fw-bold mb-0">PKR 5,499</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="shoesw5.png" class="card-img-top img-fluid product-img" alt="High-Top Trainers">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Black Office Wear Boots</p>
+        <p class="fw-bold mb-0">PKR 4,850</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="shoesw6.png" class="card-img-top img-fluid product-img" alt="Chino Pants - Beige">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Black Stone Chain</p>
+        <p class="fw-bold mb-0">PKR 1,750</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="shoesw7.png" class="card-img-top img-fluid product-img" alt="Casual Jogger Trousers">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Casual Sunglasses</p>
+        <p class="fw-bold mb-0">PKR 1,450</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 7 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="womenj.png" class="card-img-top img-fluid product-img" alt="Ripped Denim Jeans">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Demin Black Cap</p>
+        <p class="fw-bold mb-0">PKR 899</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 8 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="womenj2.png" class="card-img-top img-fluid product-img" alt="Formal Dress Pants - Grey">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Sliver Men-Wear Bracelet</p>
+        <p class="fw-bold mb-0">PKR 2,250</p>
+      </div>
+    </div>
+  </div>
+  <!-- Product 4 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="womenj3.png" class="card-img-top img-fluid product-img" alt="High-Top Trainers">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Black Office Wear Boots</p>
+        <p class="fw-bold mb-0">PKR 4,850</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="womenj5.png" class="card-img-top img-fluid product-img" alt="Chino Pants - Beige">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Black Stone Chain</p>
+        <p class="fw-bold mb-0">PKR 1,750</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="womenj4.png" class="card-img-top img-fluid product-img" alt="Casual Jogger Trousers">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Casual Sunglasses</p>
+        <p class="fw-bold mb-0">PKR 1,450</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product 7 -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card product-card h-100 text-center">
+      <img src="womenj7.png" class="card-img-top img-fluid product-img" alt="Ripped Denim Jeans">
+      <div class="card-body">
+        <button class="btn wishlist-btn w-100 mb-2"><i class="bi bi-heart"></i> Add To Wishlist</button>
+        <button class="btn cart-btn w-100 mb-2"><i class="bi bi-bag"></i> Add To Cart</button>
+        <p class="card-text mb-1">Demin Black Cap</p>
+        <p class="fw-bold mb-0">PKR 899</p>
+      </div>
+    </div>
+  </div>
+
+  
+</div>
+</div>
+<footer class="pt-5 pb-3" style="background-color: rgb(251, 243, 213); color: #111;">
+  <div class="container">
+    <div class="row">
+      <!-- Logo & About -->
+      <div class="col-md-3 mb-4">
+        <a href="about.html"><img src="logof.png" alt="Clothic Logo" class="img-fluid mb-3 footer-logo"></a>
+        <p class="text-dark">Elevating your wardrobe with style, comfort, and quality. Discover trends, shop essentials, and dress with confidence.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold text-dark">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="home.html" class="text-dark text-decoration-none footer-hover d-block py-1">Home</a></li>
+          <li><a href="summer_ready.html" class="text-dark text-decoration-none footer-hover d-block py-1">Summar Ready</a></li>
+          <li><a href="newarrival.html" class="text-dark text-decoration-none footer-hover d-block py-1">New Arrivals</a></li>
+          <li><a href="men.html" class="text-dark text-decoration-none footer-hover d-block py-1">Men</a></li>
+          <li><a href="women.html" class="text-dark text-decoration-none footer-hover d-block py-1">Women </a></li>
+          <li><a href="kids.html" class="text-dark text-decoration-none footer-hover d-block py-1">Kids</a></li>
+          <li><a href="shoes.html" class="text-dark text-decoration-none footer-hover d-block py-1">Shoes</a></li>
+          <li><a href="bags_fragrance.html" class="text-dark text-decoration-none footer-hover d-block py-1">Bags & Frangrances</a></li>
+          
+          
+        </ul>
+      </div>
+
+      <!-- Customer Service -->
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold text-dark">Customer Service</h5>
+        <ul class="list-unstyled">
+          <li><a href="faqs.html" class="text-dark text-decoration-none footer-hover d-block py-1">FAQs</a></li>
+          <li><a href="contact.html" class="text-dark text-decoration-none footer-hover d-block py-1">Contact Us</a></li>
+          <li><a href="about.html" class="text-dark text-decoration-none footer-hover d-block py-1">About Us</a></li>
+          <li><a href="shipping.html" class="text-dark text-decoration-none footer-hover d-block py-1">Shipping & Returns</a></li>
+          <li><a href="tc.html" class="text-dark text-decoration-none footer-hover d-block py-1">Terms & Conditions</a></li>
+          <li><a href="pp.html" class="text-dark text-decoration-none footer-hover d-block py-1">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold text-dark">Subscribe</h5>
+        <p class="text-dark">Get updates on new arrivals and exclusive offers.</p>
+        <form class="d-flex">
+          <input type="email" class="form-control me-2 rounded-0" placeholder="Your Email">
+          <button class="btn btn-dark rounded-0 footer-hover-btn" type="submit">→</button>
+        </form>
+      </div>
+    </div>
+
+    <hr class="border-dark">
+
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <p class="mb-0 text-dark">&copy; 2025 Clothic. All rights reserved.</p>
+      </div>
+      <div class="col-md-6 text-md-end mt-3 mt-md-0">
+        <a href="#" class="me-3 footer-hover text-dark fs-5"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="me-3 footer-hover text-dark fs-5"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="footer-hover text-dark fs-5"><i class="bi bi-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="scroll-to-top">
+  &#8679;
+</a>
+
+
+</body>
+</html>

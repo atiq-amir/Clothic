@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Clothic</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<style>
+    .confirmorder {
+    background-color: rgb(156, 175, 170);  /* main theme color */
+    color: #fff;
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 4px 10px rgba(156, 175, 170, 0.4);
+    transition: all 0.3s ease-in-out;
+  }
+
+  .confirmorder:hover {
+    background-color: rgb(214, 218, 200);  /* hover shade */
+    color: #000;  /* contrast on lighter hover */
+    box-shadow: 0 6px 14px rgba(156, 175, 170, 0.6);
+    transform: translateY(-2px);
+  }
+
+  .confirmorder:active {
+    background-color: rgb(251, 243, 213); /* soft pressed color */
+    color: #000;
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 3px 6px rgba(156, 175, 170, 0.5);
+  }
+      .progress-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 40px auto;
+      max-width: 600px;
+      position: relative;
+    }
+
+    /* Line behind steps */
+    .progress-container::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: #e0e0e0;
+      z-index: -1;
+      transform: translateY(-50%);
+    }
+
+    /* Step circles */
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      position: relative;
+    }
+
+    .step .circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e0e0e0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step.active .circle {
+      background: #9cafaa; /* your theme color */
+    }
+
+    .step.completed .circle {
+      background: #9cafaa; /* theme color */
+    }
+
+    /* Step text */
+    .step p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .step.active p,
+    .step.completed p {
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* Filled line up to active step */
+    .progress-fill {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      height: 4px;
+      background: #9cafaa; /* theme color */
+      z-index: -1;
+      transform: translateY(-50%);
+      width: 0;
+      transition: width 0.3s ease;
+    }
+</style>
+<body>
+
+  <!-- Brand Logo -->
+  <div class="text-center py-3">
+    <a href="home.html"><img src="logof.png" alt="Clothic Logo" style="height: 150px;"></a>
+  </div>
+   <div class="progress-container">
+    <div class="progress-fill" id="progress-fill"></div>
+
+    <div class="step completed">
+      <div class="circle">✓</div>
+      <p>Cart</p>
+    </div>
+
+    <div class="step active">
+      <div class="circle">O</div>
+      <p>Checkout</p>
+    </div>
+
+    <div class="step">
+      <div class="circle"></div>
+      <p>Confirmation</p>
+    </div>
+  </div>
+
+  <div class="container my-4">
+    <h2 class="text-muted mb-4 text-center" style="font-family: 'Times New Roman', Times, serif;">Checkout</h2>
+
+    <!-- Cart Items Section -->
+    <div id="checkout-items"></div>
+
+    <!-- Total Price -->
+    <div class="mt-4 p-3 border rounded bg-light d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Total:</h5>
+      <h5 class="mb-0 fw-bold text-success" id="checkout-total">PKR 0</h5>
+      
+    </div>
+    <!-- Confirm Order Button -->
+    <div class="text-end mt-4">
+      <a href="confirmation.html"><button class="btn confirmorder px-4 py-2">Confirm Order</button></a>
+    </div>
+  </div>
+
+
+
+  <script>
+    // Set progress dynamically based on step
+    // Example: step 1 = 0%, step 2 = 50%, step 3 = 100%
+    let currentStep = 2; // change this value: 1 = Cart, 2 = Checkout, 3 = Confirmation
+    const progressFill = document.getElementById("progress-fill");
+
+    if (currentStep === 1) progressFill.style.width = "0%";
+    if (currentStep === 2) progressFill.style.width = "50%";
+    if (currentStep === 3) progressFill.style.width = "100%";
+  </script>
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const checkoutItems = document.getElementById("checkout-items");
+      const checkoutTotal = document.getElementById("checkout-total");
+
+      if (cart.length === 0) {
+        checkoutItems.innerHTML = `
+          <div class="text-center">
+            <i class="bi bi-cart fs-1 text-muted"></i>
+            <p class="fw-bold text-muted">Your cart is empty</p>
+          </div>
+        `;
+      } else {
+        let total = 0;
+
+        checkoutItems.innerHTML = cart.map(item => {
+          let itemTotal = parseFloat(item.price) * item.qty;
+          total += itemTotal;
+          return `
+            <div class="d-flex align-items-center mb-3 border-bottom pb-2">
+              <img src="${item.image}" class="rounded me-3" style="width:80px; height:80px; object-fit:cover;">
+              <div class="flex-grow-1">
+                <p class="mb-1 fw-bold">${item.name}</p>
+                <small>Price: PKR ${item.price} | Qty: ${item.qty}</small><br>
+                <small class="text-muted">Subtotal: PKR ${itemTotal}</small>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        checkoutTotal.textContent = "PKR " + total;
+      }
+    });
+  </script>
+
+  <!-- Bootstrap Icons (for cart icon if empty) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</body>
+</html>
